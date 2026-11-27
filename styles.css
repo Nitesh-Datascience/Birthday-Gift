@@ -121,3 +121,31 @@ h1{font:700 clamp(54px,10.2cqw,170px)/.79 WishSerif,'Times New Roman',serif;lett
   .title-group{left:40%;width:57%}
   h1{font-size:11.5cqw}
 }
+
+
+/* Friendship and future-success wishes beneath the second photo's greeting. */
+.friendship-message,
+.future-wish{
+  max-width:48cqw;
+  overflow-wrap:anywhere;
+  font:clamp(9px,.88cqw,13px)/1.55 Georgia,'Times New Roman',serif;
+  letter-spacing:.01em;
+}
+.friendship-message{
+  margin:1.1cqw 0 0;
+  color:#81535c;
+}
+.future-wish{
+  margin:.55cqw 0 0;
+  color:#956b39;
+  font-style:italic;
+}
+@media(max-aspect-ratio:1/1){
+  .friendship-message,.future-wish{
+    max-width:100%;
+    font-size:2.55cqw;
+    line-height:1.45;
+  }
+  .friendship-message{margin-top:2cqw}
+  .future-wish{margin-top:1.1cqw}
+}
