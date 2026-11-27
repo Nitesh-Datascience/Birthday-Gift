@@ -1,7 +1,7 @@
 // Personalized birthday greeting for Narendra Prasad.
 window.BIRTHDAY_CONFIG = {
-  name: "Narendra",
+  name: "",
   message: "Some friends make every moment brighter — grateful for a bond that feels like family.",
-  from: "28 November",
+  from: "Narendra",
   musicOnStart: true
 };
