@@ -179,7 +179,7 @@
     const bounds = gift.getBoundingClientRect();
     width = bounds.width; height = bounds.height;
     portrait = width / height < 1;
-    pixelRatio = Math.min(window.devicePixelRatio || 1, portrait ? 1.25 : 1.5);
+    pixelRatio = Math.min(window.devicePixelRatio || 1, portrait ? 1 : 1.15);
     canvas.width = Math.round(width * pixelRatio);
     canvas.height = Math.round(height * pixelRatio);
     viewWidth = portrait ? 900 : 1200;
