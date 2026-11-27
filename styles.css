@@ -94,7 +94,7 @@ h1{font:700 clamp(54px,10.2cqw,170px)/.79 WishSerif,'Times New Roman',serif;lett
 @media(prefers-reduced-motion:reduce){.light,.hero-heart,.heart-halo,.tap-note{animation:none}.birthday-reveal{transition-duration:.1s!important}.gift[data-scene=title] .word{animation-duration:.1s}.gift[data-scene=growing] .wish{animation-delay:0s;animation-duration:.2s}.gift[data-scene=shooting] .hero-heart{animation-duration:.1s}}
 
 
-/* Show the complete portrait without cropping or a decorative frame. */
+/* Keep the full Narendra portrait visible beside the birthday title. */
 .title-photo{
   left:5%!important;
   top:50%!important;
@@ -109,10 +109,13 @@ h1{font:700 clamp(54px,10.2cqw,170px)/.79 WishSerif,'Times New Roman',serif;lett
   box-shadow:none!important;
   background:transparent!important;
 }
+.title-group{left:49%;width:48%}
 @media(max-aspect-ratio:1/1){
   .title-photo{
     left:3%!important;
-    max-width:38%!important;
+    max-width:34%!important;
     max-height:58%!important;
   }
+  .title-group{left:39%;width:58%}
+  h1{font-size:11.5cqw}
 }
