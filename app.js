@@ -12,6 +12,7 @@
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem(storageKey) || '{}') || {}; } catch (_) { /* Local files can have storage disabled. */ }
   let greeting = cleanGreeting(Object.assign({}, config, saved));
+  if (/^nippu\\s*ji$/i.test(greeting.name)) greeting.name = '';
   let scene = 'idle';
   let sceneStarted = performance.now();
   let width = 1200, height = 720, pixelRatio = 1, viewWidth = 1200, viewHeight = 720;
