@@ -1,8 +1,7 @@
-// Change these values to make a permanent, personalized birthday gift.
-// The pencil button also lets you personalize it in your own browser.
+// Personalized birthday greeting for Narendra Prasad.
 window.BIRTHDAY_CONFIG = {
-  name: "",
-  message: "here's to a year that blooms",
-  from: "",
+  name: "Narendra",
+  message: "Happy Birthday Narendra",
+  from: "28 November",
   musicOnStart: false
 };
