@@ -277,6 +277,8 @@
 
   function setScene(next, now = performance.now()) {
     scene = next; sceneStarted = now; gift.dataset.scene = next;
+    if (next === 'idle' && animationFrame) { cancelAnimationFrame(animationFrame); animationFrame = 0; }
+    else wakeFrame();
     $('invitation').inert = next !== 'idle';
     $('openGift').disabled = next !== 'idle';
     $('invitation').setAttribute('aria-hidden', String(next !== 'idle'));
@@ -290,23 +292,32 @@
   }
 
   let lastFrame = 0;
+  let animationFrame = 0;
+  function wakeFrame() {
+    if (!animationFrame && !document.hidden) animationFrame = requestAnimationFrame(frame);
+  }
   function frame(now) {
-    if (now - lastFrame < 1000 / 30) { requestAnimationFrame(frame); return; }
+    animationFrame = 0;
+    if (document.hidden || scene === 'idle') return;
+    if (now - lastFrame < 1000 / 24) { wakeFrame(); return; }
     lastFrame = now;
     const elapsed = (now - sceneStarted) / 1000;
     if (scene === 'shooting' && elapsed >= (reducedMotion ? .12 : 1.08)) setScene('title', now);
     else if (scene === 'title' && elapsed >= (reducedMotion ? 2.4 : 3.65)) setScene('growing', now);
     else if (scene === 'growing' && elapsed >= 7.0) setScene('complete', now);
 
-    ctx.setTransform(canvas.width / viewWidth, 0, 0, canvas.height / viewHeight, 0, 0);
-    ctx.clearRect(0, 0, viewWidth, viewHeight);
-    sway.x += (pointer.x - sway.x) * .035;
-    sway.y += (pointer.y - sway.y) * .035;
-    if (scene === 'shooting' && !reducedMotion) drawArrow(elapsed);
-    if (scene === 'growing' || scene === 'complete') {
-      drawGarden(scene === 'complete' ? 30 : Math.max(0, (now - sceneStarted) / 1000), now);
+    // The title reveal is animated with CSS; keep the canvas asleep until the garden is needed.
+    if (scene !== 'title') {
+      ctx.setTransform(canvas.width / viewWidth, 0, 0, canvas.height / viewHeight, 0, 0);
+      ctx.clearRect(0, 0, viewWidth, viewHeight);
+      sway.x += (pointer.x - sway.x) * .035;
+      sway.y += (pointer.y - sway.y) * .035;
+      if (scene === 'shooting' && !reducedMotion) drawArrow(elapsed);
+      if (scene === 'growing' || scene === 'complete') {
+        drawGarden(scene === 'complete' ? 30 : Math.max(0, (now - sceneStarted) / 1000), now);
+      }
     }
-    requestAnimationFrame(frame);
+    wakeFrame();
   }
 
   // A small, optional music box. Audio starts only after a user gesture.
@@ -402,5 +413,5 @@
   });
   window.addEventListener('pagehide', () => music.stop());
   window.addEventListener('resize', resize);
-  createHeartSprites(); updateGreeting(); resize(); requestAnimationFrame(frame);
+  createHeartSprites(); updateGreeting(); resize();
 })();
