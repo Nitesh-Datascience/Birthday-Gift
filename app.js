@@ -158,7 +158,7 @@
     // Keep some elegant dark twigs visible in the cleft between the two lobes.
     addBranch(p(.015, -.3), p(-.03, .36), w * .007, 1.0, 2);
 
-    const count = portrait ? 420 : 620;
+    const count = portrait ? 240 : 340;
     while (leaves.length < count) {
       const x = rand() * 2 - 1, y = rand() * 1.85 - 1.08;
       if (!insideHeart(x, y)) continue;
@@ -196,7 +196,7 @@
     const progress = easeOut((elapsed - branch.birth) / branch.duration);
     if (progress <= 0) return;
     ctx.lineCap = 'round';
-    const steps = 22;
+    const steps = 10;
     for (let i = 0; i < steps; i++) {
       const t1 = i / steps, t2 = Math.min((i + 1) / steps, progress);
       if (t1 >= progress) break;
@@ -289,7 +289,10 @@
     }
   }
 
+  let lastFrame = 0;
   function frame(now) {
+    if (now - lastFrame < 1000 / 30) { requestAnimationFrame(frame); return; }
+    lastFrame = now;
     const elapsed = (now - sceneStarted) / 1000;
     if (scene === 'shooting' && elapsed >= (reducedMotion ? .12 : 1.08)) setScene('title', now);
     else if (scene === 'title' && elapsed >= (reducedMotion ? 2.4 : 3.65)) setScene('growing', now);
