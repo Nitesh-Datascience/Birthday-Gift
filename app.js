@@ -296,7 +296,7 @@
     const elapsed = (now - sceneStarted) / 1000;
     if (scene === 'shooting' && elapsed >= (reducedMotion ? .12 : 1.08)) setScene('title', now);
     else if (scene === 'title' && elapsed >= (reducedMotion ? 2.4 : 3.65)) setScene('growing', now);
-    else if (scene === 'growing' && elapsed >= (reducedMotion ? .3 : 7.0)) setScene('complete', now);
+    else if (scene === 'growing' && elapsed >= 7.0) setScene('complete', now);
 
     ctx.setTransform(canvas.width / viewWidth, 0, 0, canvas.height / viewHeight, 0, 0);
     ctx.clearRect(0, 0, viewWidth, viewHeight);
@@ -304,7 +304,7 @@
     sway.y += (pointer.y - sway.y) * .035;
     if (scene === 'shooting' && !reducedMotion) drawArrow(elapsed);
     if (scene === 'growing' || scene === 'complete') {
-      drawGarden(scene === 'complete' || reducedMotion ? 30 : Math.max(0, (now - sceneStarted) / 1000), now);
+      drawGarden(scene === 'complete' ? 30 : Math.max(0, (now - sceneStarted) / 1000), now);
     }
     requestAnimationFrame(frame);
   }
