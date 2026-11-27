@@ -158,7 +158,7 @@
     // Keep some elegant dark twigs visible in the cleft between the two lobes.
     addBranch(p(.015, -.3), p(-.03, .36), w * .007, 1.0, 2);
 
-    const count = portrait ? 720 : 900;
+    const count = portrait ? 420 : 620;
     while (leaves.length < count) {
       const x = rand() * 2 - 1, y = rand() * 1.85 - 1.08;
       if (!insideHeart(x, y)) continue;
@@ -178,10 +178,10 @@
   function resize() {
     const bounds = gift.getBoundingClientRect();
     width = bounds.width; height = bounds.height;
-    pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    portrait = width / height < 1;
+    pixelRatio = Math.min(window.devicePixelRatio || 1, portrait ? 1.25 : 1.5);
     canvas.width = Math.round(width * pixelRatio);
     canvas.height = Math.round(height * pixelRatio);
-    portrait = width / height < 1;
     viewWidth = portrait ? 900 : 1200;
     viewHeight = viewWidth * height / Math.max(1, width);
     buildGarden();
