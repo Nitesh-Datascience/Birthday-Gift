@@ -158,7 +158,7 @@
     // Keep some elegant dark twigs visible in the cleft between the two lobes.
     addBranch(p(.015, -.3), p(-.03, .36), w * .007, 1.0, 2);
 
-    const count = portrait ? 240 : 340;
+    const count = portrait ? 180 : 240;
     while (leaves.length < count) {
       const x = rand() * 2 - 1, y = rand() * 1.85 - 1.08;
       if (!insideHeart(x, y)) continue;
@@ -179,7 +179,7 @@
     const bounds = gift.getBoundingClientRect();
     width = bounds.width; height = bounds.height;
     portrait = width / height < 1;
-    pixelRatio = Math.min(window.devicePixelRatio || 1, portrait ? 1 : 1.15);
+    pixelRatio = Math.min(window.devicePixelRatio || 1, 1);
     canvas.width = Math.round(width * pixelRatio);
     canvas.height = Math.round(height * pixelRatio);
     viewWidth = portrait ? 900 : 1200;
@@ -234,7 +234,7 @@
 
   function drawDriftingHearts(clock, alpha, l) {
     const rand = seededRandom(4451);
-    for (let i = 0; i < 20; i++) {
+    for (let i = 0; i < 14; i++) {
       const phase = rand();
       const speed = .018 + rand() * .015;
       const tick = reducedMotion ? phase : (phase + clock * .00005 * speed * 25) % 1;
@@ -299,7 +299,7 @@
   function frame(now) {
     animationFrame = 0;
     if (document.hidden || scene === 'idle') return;
-    if (now - lastFrame < 1000 / 24) { wakeFrame(); return; }
+    if (now - lastFrame < 1000 / 30) { wakeFrame(); return; }
     lastFrame = now;
     const elapsed = (now - sceneStarted) / 1000;
     if (scene === 'shooting' && elapsed >= (reducedMotion ? .12 : 1.08)) setScene('title', now);
