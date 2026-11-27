@@ -92,3 +92,27 @@ h1{font:700 clamp(54px,10.2cqw,170px)/.79 WishSerif,'Times New Roman',serif;lett
  .controls{right:14px;bottom:max(14px,env(safe-area-inset-bottom))}.control{width:34px;height:34px}
 }
 @media(prefers-reduced-motion:reduce){.light,.hero-heart,.heart-halo,.tap-note{animation:none}.birthday-reveal{transition-duration:.1s!important}.gift[data-scene=title] .word{animation-duration:.1s}.gift[data-scene=growing] .wish{animation-delay:0s;animation-duration:.2s}.gift[data-scene=shooting] .hero-heart{animation-duration:.1s}}
+
+
+/* Show the complete portrait without cropping or a decorative frame. */
+.title-photo{
+  left:5%!important;
+  top:50%!important;
+  width:auto!important;
+  height:auto!important;
+  max-width:30%!important;
+  max-height:78%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+}
+@media(max-aspect-ratio:1/1){
+  .title-photo{
+    left:3%!important;
+    max-width:25%!important;
+    max-height:58%!important;
+  }
+}
