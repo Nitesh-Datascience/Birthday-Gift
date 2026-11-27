@@ -29,9 +29,9 @@ button{cursor:pointer}button:disabled{cursor:default}
 .gift[data-scene=title] .invitation,.gift[data-scene=growing] .invitation,.gift[data-scene=complete] .invitation{opacity:0;pointer-events:none;visibility:hidden}
 .birthday-reveal{position:absolute;inset:0;background:#16030c;z-index:5;visibility:hidden;opacity:0;clip-path:circle(0% at 58% 29%);pointer-events:none}
 .pink-ribbon{position:absolute;top:16%;bottom:16%;left:0;right:0;overflow:hidden;background:linear-gradient(110deg,#b9154d,#d32161 42%,#cc1652 77%,#ac1044);box-shadow:0 0 45px #07000488}
-.ribbon-glow{position:absolute;inset:-40%;background:radial-gradient(ellipse at 14% 25%,#ff91b56b,transparent 39%),radial-gradient(ellipse at 78% 70%,#e7356966,transparent 40%);filter:blur(25px);transform:rotate(-7deg)}
-.title-photo{position:absolute;left:7%;top:50%;width:29%;height:72%;transform:translateY(-50%);object-fit:cover;object-position:center;border:5px solid #ffe3bd;border-radius:22px;box-shadow:0 14px 38px #39051d99,0 0 0 2px #f4ce84;z-index:1}
-.title-group{position:absolute;left:43%;width:52%;top:50%;transform:translateY(-50%);text-align:center;color:#fff5ed}
+.ribbon-glow{position:absolute;z-index:0;inset:-40%;background:radial-gradient(ellipse at 14% 25%,#ff91b56b,transparent 39%),radial-gradient(ellipse at 78% 70%,#e7356966,transparent 40%);filter:blur(25px);transform:rotate(-7deg)}
+.title-photo{display:block!important;visibility:visible!important;opacity:1!important;position:absolute;left:7%;top:50%;width:29%;height:72%;transform:translateY(-50%);object-fit:cover;object-position:center;border:5px solid #ffe3bd;border-radius:22px;box-shadow:0 14px 38px #39051d99,0 0 0 2px #f4ce84;z-index:10!important}
+.title-group{position:absolute;z-index:11;left:43%;width:52%;top:50%;transform:translateY(-50%);text-align:center;color:#fff5ed}
 .make-wish{font-style:italic;font-size:clamp(10px,1.05cqw,17px);letter-spacing:.11em;color:#ffd8dc;margin:0 0 2.5cqw;opacity:.9}
 h1{font:700 clamp(54px,10.2cqw,170px)/.79 WishSerif,'Times New Roman',serif;letter-spacing:-.045em;margin:0;text-shadow:0 3px 2px #5d07233d}
 .word-wrap{display:block;overflow:hidden;padding:0 0 .1em}
