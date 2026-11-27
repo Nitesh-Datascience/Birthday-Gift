@@ -407,6 +407,7 @@
   gift.addEventListener('pointermove', event => { if (!reducedMotion) { pointer.x = (event.clientX / width - .5) * 2; pointer.y = (event.clientY / height - .5) * 2; } });
   gift.addEventListener('pointerleave', () => { pointer = { x: 0, y: 0 }; });
   document.addEventListener('visibilitychange', () => {
+    if (!document.hidden) wakeFrame();
     if (!music.enabled || !music.context) return;
     if (document.hidden) { clearTimeout(music.timer); music.clearNotes(); music.context.suspend().catch(() => {}); }
     else music.context.resume().then(() => music.schedule()).catch(() => {});
