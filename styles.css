@@ -140,3 +140,21 @@ h1{font:700 clamp(54px,10.2cqw,170px)/.79 WishSerif,'Times New Roman',serif;lett
   .title-group .friendship-message{margin-top:1.5cqw}
   .title-group .future-wish{margin-top:.8cqw}
 }
+
+/* Friendship, long-life and success wishes under the final birthday greeting. */
+.wish-content .friendship-message,
+.wish-content .future-wish{
+  max-width:42cqw;
+  overflow-wrap:anywhere;
+  font:clamp(10px,.92cqw,14px)/1.5 Georgia,'Times New Roman',serif;
+  letter-spacing:.01em;
+}
+.wish-content .friendship-message{margin:1.05cqw 0 0;color:#81535c}
+.wish-content .future-wish{margin:.6cqw 0 0;color:#956b39;font-style:italic}
+@media(max-aspect-ratio:1/1){
+  .wish-content .friendship-message,.wish-content .future-wish{
+    max-width:100%;font-size:2.65cqw;line-height:1.4;
+  }
+  .wish-content .friendship-message{margin-top:2cqw}
+  .wish-content .future-wish{margin-top:1.1cqw}
+}
